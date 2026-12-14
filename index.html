@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO Essencial -->
+  <title>Davi Oliveira — Backend, Algoritmos &amp; Sistemas</title>
+  <meta
+    name="description"
+    content="Portfólio de Davi Oliveira, estudante de Ciência da Computação com foco em Backend, Algoritmos, Estruturas de Dados e Sistemas em Python e C."
+  />
+  <meta name="author" content="Davi Oliveira" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
+
+  <!-- Open Graph / Compartilhamento -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Davi Oliveira" />
+  <meta property="og:title" content="Davi Oliveira — Backend, Algoritmos &amp; Sistemas" />
+  <meta
+    property="og:description"
+    content="Estudante de Ciência da Computação focado em fundamentos de computação, desempenho de software e ferramentas confiáveis em Python e C."
+  />
+  <meta property="og:url" content="https://davviolivv.github.io/" />
+  <!-- Opcional: adicione uma imagem 1200x630 para preview em redes sociais
+  <meta property="og:image" content="https://davviolivv.github.io/og-image.png" />
+  -->
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Davi Oliveira — Backend, Algoritmos &amp; Sistemas" />
+  <meta
+    name="twitter:description"
+    content="Portfólio de Davi Oliveira — Backend, Algoritmos &amp; Sistemas."
+  />
+
+  <!-- Favicon inline em SVG (evita requisição extra e erro 404 para /favicon.ico) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c1917'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='16' font-weight='700' fill='%23faf8f5'%3E%26gt;_%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Script inline bloqueante mínimo para aplicar o tema salvo antes da renderização (evita FOUC) -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.dataset.theme = savedTheme;
+        } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.dataset.theme = "dark";
+        } else {
+          document.documentElement.dataset.theme = "light";
+        }
+      } catch (e) {
+        if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      }
+    })();
+  </script>
+
+  <!-- Importação leve da JetBrains Mono via Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
+  />
+
+  <!-- Folha de estilos principal -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <div class="container">
+    <!-- Seção 1: Cabeçalho / Apresentação -->
+    <header class="site-header">
+      <div class="top-bar">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Alternar tema de cores"
+          aria-pressed="false"
+        >
+          <!-- Ícone de Sol (exibido no modo escuro para voltar ao claro) -->
+          <svg
+            class="icon-sun"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <!-- Ícone de Lua (exibido no modo claro para alternar ao escuro) -->
+          <svg
+            class="icon-moon"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <p class="status-badge">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Aberto a oportunidades de estágio / dev júnior</span>
+      </p>
+
+      <h1>Olá, eu sou Davi Oliveira.</h1>
+      <p class="subtitle">
+        Estudante de Ciência da Computação • Foco em Backend, Algoritmos &amp; Sistemas.
+      </p>
+      <p class="bio">
+        Interessado por fundamentos da computação, estruturas de dados, desempenho de
+        software e construção de ferramentas confiáveis em Python e C. Atualmente em busca
+        de oportunidades de estágio ou posições júnior em engenharia de software.
+      </p>
+
+      <!-- Adicione seu arquivo curriculo.pdf na raiz do projeto -->
+      <nav aria-label="Links de contato">
+        <ul class="contact-links">
+          <li>
+            <a href="https://github.com/DavviOlivv" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li>
+            <a href="https://linkedin.com/in/DavviOlivv" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </li>
+          <li>
+            <a href="mailto:davvipires@gmail.com">E-mail</a>
+          </li>
+          <li>
+            <a href="./curriculo.pdf">Currículo (PDF)</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="conteudo">
+      <!-- Seção 2: Projetos em Destaque -->
+      <section class="section" aria-labelledby="projetos-titulo">
+        <h2 id="projetos-titulo">Projetos</h2>
+
+        <ul class="project-list">
+          <li class="project-item">
+            <article>
+              <h3>
+                <a
+                  class="project-link"
+                  href="https://github.com/DavviOlivv/huffpack"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>huffpack</span>
+                  <span class="project-arrow" aria-hidden="true">↗</span>
+                </a>
+                — <span class="project-subtitle">Compressor de arquivos lossless via CLI em C17</span>
+              </h3>
+              <p class="project-description">
+                Implementação do algoritmo de Huffman do zero usando fila de prioridade baseada em
+                min-heap, manipulação de I/O bit a bit, cabeçalho binário customizado para
+                serialização da árvore e validação rigorosa de memória com AddressSanitizer e UBSan.
+              </p>
+              <ul class="tag-list" aria-label="Tecnologias do projeto huffpack">
+                <li class="tag-c">#c17</li>
+                <li>#algoritmos</li>
+                <li>#estruturas-de-dados</li>
+                <li>#cli</li>
+              </ul>
+            </article>
+          </li>
+
+          <li class="project-item">
+            <article>
+              <h3>
+                <a
+                  class="project-link"
+                  href="https://github.com/DavviOlivv/sudokraft"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>sudokraft</span>
+                  <span class="project-arrow" aria-hidden="true">↗</span>
+                </a>
+                — <span class="project-subtitle">Resolvedor e gerador de Sudoku com solução única em Python 3.12+</span>
+              </h3>
+              <p class="project-description">
+                Ferramenta de linha de comando sem dependências externas que gera tabuleiros válidos
+                e compara empiricamente o desempenho entre backtracking tradicional e poda por
+                heurística MRV (Minimum Remaining Values), com suíte de testes em pytest e tipagem
+                estrita com mypy.
+              </p>
+              <ul class="tag-list" aria-label="Tecnologias do projeto sudokraft">
+                <li class="tag-python">#python</li>
+                <li>#algoritmos</li>
+                <li>#benchmark</li>
+                <li>#cli</li>
+              </ul>
+            </article>
+          </li>
+
+          <li class="project-item">
+            <article>
+              <h3>
+                <a
+                  class="project-link"
+                  href="https://github.com/DavviOlivv/monitor-precos"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Monitor de Preços &amp; Alertas</span>
+                  <span class="project-arrow" aria-hidden="true">↗</span>
+                </a>
+                — <span class="project-subtitle">API REST assíncrona para rastreamento de preços</span>
+              </h3>
+              <p class="project-description">
+                Serviço backend construído com FastAPI, Pydantic e SQLite para monitoramento
+                periódico de URLs, armazenamento de histórico de preços e disparo de alertas
+                configuráveis, estruturado com testes automatizados e verificação contínua via Ruff
+                e mypy.
+              </p>
+              <ul class="tag-list" aria-label="Tecnologias do projeto Monitor de Preços e Alertas">
+                <li class="tag-python">#python</li>
+                <li class="tag-fastapi">#fastapi</li>
+                <li>#sqlite</li>
+                <li>#api-rest</li>
+              </ul>
+            </article>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Seção 3: Base Técnica -->
+      <section class="section" aria-labelledby="stack-titulo">
+        <h2 id="stack-titulo">Ferramentas &amp; Stack</h2>
+
+        <dl class="stack-list">
+          <div class="stack-row">
+            <dt>Linguagens</dt>
+            <dd>Python, C (C17), SQL, Bash, HTML/CSS</dd>
+          </div>
+          <div class="stack-row">
+            <dt>Backend &amp; Dados</dt>
+            <dd>FastAPI, Pydantic, SQLite, REST APIs, httpx</dd>
+          </div>
+          <div class="stack-row">
+            <dt>Qualidade &amp; Ambiente</dt>
+            <dd>Git, Linux, Docker, pytest, Ruff, mypy, Make, Sanitizers (ASan/UBSan)</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+
+    <!-- Seção 4: Rodapé -->
+    <footer class="site-footer">
+      <p class="footer-note">
+        Construído com HTML &amp; CSS puro • Código disponível no
+        <a href="https://github.com/DavviOlivv" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+      <nav aria-label="Links de contato no rodapé">
+        <ul class="contact-links">
+          <li>
+            <a href="https://github.com/DavviOlivv" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li>
+            <a href="https://linkedin.com/in/DavviOlivv" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </li>
+          <li>
+            <a href="mailto:davvipires@gmail.com">E-mail</a>
+          </li>
+          <li>
+            <a href="./curriculo.pdf">Currículo (PDF)</a>
+          </li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- Controle do alternador de tema (claro/escuro) com persistência em localStorage -->
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById("theme-toggle");
+      if (!toggleBtn) return;
+
+      var root = document.documentElement;
+      var mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+      function syncButtonState(theme) {
+        var isDark = theme === "dark";
+        toggleBtn.setAttribute("aria-pressed", String(isDark));
+        toggleBtn.setAttribute(
+          "aria-label",
+          isDark ? "Alternar para modo claro" : "Alternar para modo escuro"
+        );
+      }
+
+      var currentTheme = root.dataset.theme === "dark" ? "dark" : "light";
+      syncButtonState(currentTheme);
+
+      toggleBtn.addEventListener("click", function () {
+        var nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = nextTheme;
+        syncButtonState(nextTheme);
+        try {
+          localStorage.setItem("theme", nextTheme);
+        } catch (e) {
+          // Ignora falhas de armazenamento (ex.: modo privado restritivo)
+        }
+      });
+
+      // Atualiza automaticamente apenas se o usuário não tiver definido preferência manual
+      if (typeof mediaQuery.addEventListener === "function") {
+        mediaQuery.addEventListener("change", function (event) {
+          try {
+            if (localStorage.getItem("theme")) return;
+          } catch (e) {
+            // Continua usando a preferência do sistema
+          }
+          var systemTheme = event.matches ? "dark" : "light";
+          root.dataset.theme = systemTheme;
+          syncButtonState(systemTheme);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
